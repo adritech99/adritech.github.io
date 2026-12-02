@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base de datos / LabVIEW</title>
+  <meta name="description" content="Registro de temperaturas con LabVIEW, sensor LM35 y ATmega2560 por RS232, almacenadas con fecha y hora en una base de datos Microsoft Access.">
+  <link rel="canonical" href="https://adritech.es/BASE_DE_DATOS_LABVIEW.html">
 
   <link rel="icon" type="image/png" href="img/AdriTech_sp.png">
   <link rel="apple-touch-icon" href="img/AdriTech_sp.png">
@@ -13,20 +15,26 @@
   <meta property="og:site_name"   content="AdriTech">
   <meta property="og:url"         content="https://adritech.es/BASE_DE_DATOS_LABVIEW.html">
   <meta property="og:title"       content="Base de datos / LabVIEW · AdriTech">
-  <meta property="og:description" content="Sistema de adquisición de datos con LabVIEW conectado a base de datos SQL para registro, visualización y análisis histórico de variables de proceso.">
-  <meta property="og:image"       content="https://adritech.es/img/proyectos/DESHUMIDIFICADOR%20DIY/PCB_top_montada.webp?v=1768069549">
-  <meta property="og:image:width" content="3494">
-  <meta property="og:image:height" content="2458">
+  <meta property="og:description" content="Registro de temperaturas con LabVIEW, sensor LM35 y ATmega2560 por RS232, almacenadas con fecha y hora en una base de datos Microsoft Access.">
+  <meta property="og:image"       content="https://adritech.es/img/proyectos/BASE_DE_DATOS_LABVIEW/Medidas.webp?v=1796247999">
+  <meta property="og:image:width" content="1416">
+  <meta property="og:image:height" content="761">
   <meta property="og:locale"      content="es_ES">
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Base de datos / LabVIEW · AdriTech">
-  <meta name="twitter:description" content="Sistema de adquisición de datos con LabVIEW conectado a base de datos SQL para registro, visualización y análisis histórico de variables de proceso.">
-  <meta name="twitter:image"       content="https://adritech.es/img/proyectos/DESHUMIDIFICADOR%20DIY/PCB_top_montada.webp?v=1768069549">
+  <meta name="twitter:description" content="Registro de temperaturas con LabVIEW, sensor LM35 y ATmega2560 por RS232, almacenadas con fecha y hora en una base de datos Microsoft Access.">
+  <meta name="twitter:image"       content="https://adritech.es/img/proyectos/BASE_DE_DATOS_LABVIEW/Medidas.webp?v=1796247999">
 
   <link rel="stylesheet" href="css/encabezado.css">
   <link rel="stylesheet" href="css/style_proyectos.css">
   <link rel="stylesheet" href="css/footer.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -34,9 +42,9 @@
   <div id="header-container"></div>
 
   <section class="hero">
-    <img src="img/proyectos.jpg" alt="Base de datos / LabVIEW">
+    <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/Medidas.webp" alt="Panel de LabVIEW con la tabla y la gráfica de temperaturas">
     <div class="hero-text">
-      <h2>Base de datos / LabVIEW</h2>
+      <h2>BASE DE DATOS / LABVIEW</h2>
     </div>
   </section>
 
@@ -50,28 +58,255 @@
       <h3 id="introduccion">INTRODUCCIÓN</h3>
 
       <p>
-        Este proyecto desarrolla un sistema de adquisición de datos con LabVIEW conectado
-        a una base de datos SQL. Permite registrar, visualizar y analizar de forma histórica
-        las variables de un proceso industrial o de laboratorio.
+        Se va a desarrollar un programa con LabVIEW en el que se recopilarán las temperaturas
+        y se almacenarán en una base de datos con su fecha y hora. Posteriormente se podrán
+        visualizar los datos recopilados.
       </p>
 
       <p>
-        La arquitectura combina la captura en tiempo real desde sensores y actuadores,
-        el procesamiento de señales en el entorno gráfico de LabVIEW y el almacenamiento
-        estructurado en base de datos para consultas y generación de informes.
+        Para obtener la temperatura, se va a emplear el sensor LM35 conectado al microcontrolador
+        ATmega2560, que enviará los datos a LabVIEW a través de RS232.
       </p>
 
-      <div class="aviso-construccion">
-        <img src="img/PAGINA_EN_CONSTRUCCION.webp" alt="Página en construcción — proyecto en curso, ¡vuelva pronto!">
+      <p>
+        LabVIEW guardará la temperatura con la fecha y la hora en la base de datos, que en nuestro
+        caso va a ser Microsoft Access.
+      </p>
+
+      <h4 id="que-es-el-lm35">¿QUÉ ES EL LM35?</h4>
+
+      <div class="bloque-introduccion">
+        <div class="texto-intro">
+          <p>
+            El LM35 es un sensor de temperatura cuyo voltaje de salida es linealmente proporcional
+            a la temperatura en grados Celsius.
+          </p>
+          <p>
+            Según el encapsulado del componente empleado, es capaz de soportar temperaturas entre
+            -60 °C y +150 °C, pero su rango de medición es de 0 °C a +100 °C, siendo su salida de
+            voltaje de 0 V a +1 V.
+          </p>
+        </div>
+
+        <div class="imagen-lateral-intro">
+          <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/LM35.webp" alt="Sensor de temperatura LM35" loading="lazy">
+          <p class="pie-foto">Sensor de temperatura LM35</p>
+        </div>
+      </div>
+
+      <h3 id="microsoft-access">MICROSOFT ACCESS</h3>
+
+      <p>
+        Microsoft Access es un sistema de gestión de bases de datos. En él se almacenan las
+        temperaturas obtenidas.
+      </p>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        Crear la base de datos manualmente con la extensión "*.mdb", ya que con la extensión
+        "*.accdb" no funcionará.
       </div>
 
       <h3 id="labview">LABVIEW</h3>
 
-      <h3 id="base-de-datos">BASE DE DATOS</h3>
+      <p>
+        La versión empleada para este programa es LabVIEW 2021. Es necesario crear un enlazador
+        entre LabVIEW y Access para poder guardar o extraer las temperaturas.
+      </p>
 
-      <h3 id="adquisicion-datos">ADQUISICIÓN DE DATOS</h3>
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        La arquitectura elegida para LabVIEW es la de 32 bits, ya que la versión de 64 bits no
+        está completa.
+      </div>
 
-      <h3 id="visualizacion">VISUALIZACIÓN E INFORMES</h3>
+      <h4 id="fichero-udl">FICHERO UDL</h4>
+
+      <p>
+        El fichero "*.udl" es un enlazador empleado por LabVIEW para trabajar con la base de datos
+        "*.mdb". Este archivo hay que generarlo desde LabVIEW. Para ello vamos a "Tools" y pinchamos
+        en "Create Data Link...".
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/UDL_1.webp" alt="Menú Tools de LabVIEW con la opción Create Data Link" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Tools » Create Data Link...</p>
+      </div>
+
+      <p>Posteriormente, seleccionamos "Microsoft Jet 4.0 OLE DB Provider" y hacemos doble clic en él.</p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/UDL_2.webp" alt="Selección del proveedor Microsoft Jet 4.0 OLE DB Provider" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Microsoft Jet 4.0 OLE DB Provider</p>
+      </div>
+
+      <p>
+        Después, en el apartado "Conexión" hacemos clic en "..." para seleccionar la ruta de la base
+        de datos creada manualmente. Una vez seleccionada, pulsamos en "Abrir".
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/UDL_3.webp" alt="Selección de la ruta de la base de datos .mdb" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Selección de la base de datos</p>
+      </div>
+
+      <p>Una vez elegida la ruta, pulsamos en "Probar conexión" y posteriormente en "Aceptar".</p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/UDL_4.webp" alt="Prueba de conexión con la base de datos" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Probar conexión</p>
+      </div>
+
+      <p>
+        Por último, pulsamos "Aceptar" y guardamos el archivo UDL en la misma ubicación en la que se
+        encuentra la base de datos.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/UDL_5.webp" alt="Guardado del archivo UDL junto a la base de datos" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Guardado del archivo UDL</p>
+      </div>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        Hay que volver a crear el archivo UDL cuando descargues el programa para que funcione
+        correctamente.
+      </div>
+
+      <h4 id="panel-frontal">PANEL FRONTAL</h4>
+
+      <p>
+        Consta de 2 ventanas. Una de ellas es la búsqueda de temperaturas guardadas en la base de
+        datos: selecciona un día del mes y pulsa el botón de la lupa. Se mostrarán, tanto en la tabla
+        como en la gráfica, todas las temperaturas guardadas con sus respectivas fechas y horas.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/Buscar.webp" alt="Ventana de búsqueda de temperaturas por día" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Búsqueda de temperaturas</p>
+      </div>
+
+      <p>Aquí vemos cómo se muestran las temperaturas en la tabla y en la gráfica.</p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/Medidas.webp" alt="Tabla y gráfica con las temperaturas registradas" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Temperaturas registradas</p>
+      </div>
+
+      <p>
+        Para poder almacenar las temperaturas es necesario conectar un microcontrolador con un sensor
+        de temperatura. Pulsa el botón "ADQUISICIÓN" y escoge el puerto COM correspondiente.
+        Selecciona cada cuánto tiempo quieres obtener la temperatura y pulsa "INICIAR".
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/Adquisicion.webp" alt="Ventana de adquisición de temperaturas por puerto COM" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Adquisición de temperaturas</p>
+      </div>
+
+      <h4 id="diagrama-de-bloques">DIAGRAMA DE BLOQUES</h4>
+
+      <p>
+        Las explicaciones de cada parte del programa se encuentran directamente en el diagrama de
+        bloques que se muestra a continuación.
+      </p>
+
+      <!-- PENDIENTE: copiar el SVG en img/proyectos/BASE_DE_DATOS_LABVIEW/Diagrama_de_bloques.svg -->
+      <div class="imagen-zoom-contenedor">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/Diagrama_de_bloques.svg" alt="Diagrama de bloques del programa de LabVIEW" class="img-zoom">
+        <div class="lupa-cuadrada"></div>
+      </div>
+
+      <div class="nota-importante">
+        <strong>Consejo</strong>
+        Ser ordenado es vital. Colocar las variables en la parte izquierda del diagrama y agrupar
+        variables o partes del programa ayuda a entenderlo mejor y a moverlo con mayor facilidad.
+        Como LabVIEW no permite agrupar bloques, yo empleo el bloque "disable" para agrupar otros
+        bloques, dejándolo habilitado.
+      </div>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        Es posible que una instrucción SQL mal escrita devuelva los datos correctamente en la mayoría
+        de los casos, provocando confusión. En mi caso, los días 1, 2, 3 y a partir del día 12 de cada
+        mes funcionaba correctamente; el resto de los días, no.
+      </div>
+
+      <h3 id="programacion">PROGRAMACIÓN</h3>
+
+      <p>
+        Para obtener la temperatura se emplea el sensor LM35 y el microcontrolador ATmega2560. Cuando
+        LabVIEW envía la orden al ATmega2560, este realiza 5 lecturas de temperatura, calcula la media
+        y la envía a LabVIEW.
+      </p>
+
+      <p>Aquí dejo el programa realizado para la lectura y envío de la temperatura a LabVIEW:</p>
+
+      <!-- PENDIENTE: copiar el código en Programaciones/Base de datos LabVIEW/main.cpp -->
+      <div class="contenedor-codigo" data-ruta="Programaciones/Base de datos LabVIEW/main.cpp"></div>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+      <script src="js/visor-codigo.js"></script>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        El entorno de desarrollo empleado ha sido Visual Studio Code + PlatformIO, por lo que es posible
+        que haya alguna diferencia respecto al Arduino IDE, como incluir la librería "Arduino.h".
+      </div>
+
+      <p>
+        El archivo del programa se llama "main.cpp" y se encuentra en la carpeta "src" del proyecto
+        descargable.
+      </p>
+
+      <h3 id="montaje">MONTAJE</h3>
+
+      <p>
+        Aquí se muestra el esquema de conexionado empleado para conectar el microcontrolador con el
+        conversor MAX232 y el sensor LM35.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/BASE_DE_DATOS_LABVIEW/Montaje.webp" alt="Esquema de conexionado del ATmega2560, MAX232 y LM35" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Esquema de conexionado</p>
+      </div>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        Prestar atención al conectar el conversor MAX232: si no se conecta correctamente, el componente
+        se calentará rápidamente y es posible que no funcione hasta que el chip se enfríe.
+      </div>
+
+      <h3 id="descarga_de_archivos">DESCARGA DE ARCHIVOS</h3>
+
+      <p>
+        A continuación, puedes descargar el programa de LabVIEW y el firmware del microcontrolador.
+      </p>
+
+      <div class="descargas-archivos">
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/1VgxncV55s-DSx7raPqMaO9EbIHYCUy2W/view?usp=share_link">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/LabVIEW_logo.webp" alt="Logo de LabVIEW">
+          </span>
+          <span class="descarga-contenido">
+            <strong>Base de datos</strong>
+            <small>Programa de LabVIEW con la base de datos Access</small>
+          </span>
+        </a>
+
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/12xRAN2mDnDnls0vm5AXSch9YT4dx3TBR/view?usp=share_link">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/PlatformIO_logo.svg" alt="Logo de PlatformIO">
+          </span>
+          <span class="descarga-contenido">
+            <strong>LM35-LabVIEW-Access</strong>
+            <small>Proyecto PlatformIO para el ATmega2560</small>
+          </span>
+        </a>
+      </div>
 
     </main>
   </div>
@@ -82,6 +317,7 @@
   <script src="js/resaltar-busqueda.js"></script>
   <script src="js/footer.js"></script>
   <script src="js/indice_lateral.js"></script>
+  <script src="js/descargas-drive.js"></script>
 
 </body>
 </html>

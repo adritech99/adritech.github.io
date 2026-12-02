@@ -19,9 +19,9 @@ const PROYECTOS_CATALOGO = [
   {
     href: "BASE_DE_DATOS_LABVIEW.html",
     titulo: "Base de datos / LabVIEW",
-    descripcion: "Sistema de adquisición de datos con LabVIEW conectado a base de datos SQL para registro, visualización y análisis histórico de variables de proceso.",
-    imagen: "img/proyectos/DESHUMIDIFICADOR DIY/PCB_top_montada.webp",
-    etiquetas: ["LabVIEW", "SQL", "DAQ"]
+    descripcion: "Registro de temperaturas con LabVIEW, sensor LM35 y ATmega2560 por RS232, almacenadas con fecha y hora en una base de datos Microsoft Access.",
+    imagen: "img/proyectos/BASE_DE_DATOS_LABVIEW/Medidas.webp",
+    etiquetas: ["LabVIEW", "Access", "RS232"]
   },
   {
     href: "AUTOMATIZACION_DE_CINTA_TRANSPORTADORA.html",

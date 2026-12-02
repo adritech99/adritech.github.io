@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Automatización cinta transportadora</title>
+  <meta name="description" content="Cinta transportadora controlada por voz con reconocimiento facial y de objetos mediante inteligencia artificial, Raspberry Pi, Python, Node-RED y PCB propia.">
+  <link rel="canonical" href="https://adritech.es/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA.html">
 
   <link rel="icon" type="image/png" href="img/AdriTech_sp.png">
   <link rel="apple-touch-icon" href="img/AdriTech_sp.png">
@@ -13,20 +15,26 @@
   <meta property="og:site_name"   content="AdriTech">
   <meta property="og:url"         content="https://adritech.es/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA.html">
   <meta property="og:title"       content="Automatización cinta transportadora · AdriTech">
-  <meta property="og:description" content="Control automático de cinta transportadora industrial con clasificación de piezas por visión artificial y comunicación IoT en tiempo real.">
-  <meta property="og:image"       content="https://adritech.es/img/proyectos/DESHUMIDIFICADOR%20DIY/PCB_top_montada.webp?v=1768069549">
-  <meta property="og:image:width" content="3494">
-  <meta property="og:image:height" content="2458">
+  <meta property="og:description" content="Cinta transportadora controlada por voz con reconocimiento facial y de objetos mediante inteligencia artificial, Raspberry Pi, Python y Node-RED.">
+  <meta property="og:image"       content="https://adritech.es/img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cinta_automatizada.webp?v=1796249165">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1200">
   <meta property="og:locale"      content="es_ES">
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Automatización cinta transportadora · AdriTech">
-  <meta name="twitter:description" content="Control automático de cinta transportadora industrial con clasificación de piezas por visión artificial y comunicación IoT en tiempo real.">
-  <meta name="twitter:image"       content="https://adritech.es/img/proyectos/DESHUMIDIFICADOR%20DIY/PCB_top_montada.webp?v=1768069549">
+  <meta name="twitter:description" content="Cinta transportadora controlada por voz con reconocimiento facial y de objetos mediante inteligencia artificial, Raspberry Pi, Python y Node-RED.">
+  <meta name="twitter:image"       content="https://adritech.es/img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cinta_automatizada.webp?v=1796249165">
 
   <link rel="stylesheet" href="css/encabezado.css">
   <link rel="stylesheet" href="css/style_proyectos.css">
   <link rel="stylesheet" href="css/footer.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -34,9 +42,9 @@
   <div id="header-container"></div>
 
   <section class="hero">
-    <img src="img/proyectos.jpg" alt="Automatización de cinta transportadora">
+    <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cinta_automatizada.webp" alt="Cinta transportadora automatizada con Raspberry Pi y cámaras">
     <div class="hero-text">
-      <h2>Automatización cinta transportadora</h2>
+      <h2>AUTOMATIZACIÓN CINTA TRANSPORTADORA</h2>
     </div>
   </section>
 
@@ -50,37 +58,532 @@
       <h3 id="introduccion">INTRODUCCIÓN</h3>
 
       <p>
-        Este proyecto implementa el control automático de una cinta transportadora industrial
-        con clasificación de piezas mediante visión artificial y comunicación IoT en tiempo real.
+        Se va a realizar un útil que, mediante inteligencia artificial, sea capaz de realizar
+        reconocimiento facial y de objetos. Además, se podrá controlar la cinta transportadora
+        mediante control por voz. Para desarrollar este sistema se van a emplear Python y Node-RED.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Boceto.webp" alt="Boceto del sistema de cinta transportadora con IA" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Boceto del proyecto</p>
+      </div>
+
+      <p>El funcionamiento va a ser el siguiente:</p>
+
+      <p>
+        El sistema se mantendrá inactivo hasta que un usuario habilitado sea reconocido por la CAM_1
+        (habrá hasta 3 usuarios distintos habilitados). A través del altavoz se comunicará si el usuario
+        está habilitado o no. Además, en el dashboard se mostrará el rostro del usuario si ha sido
+        reconocido; en caso contrario, se mostrará un emoticono.
       </p>
 
       <p>
-        El sistema integra sensores, actuadores y un módulo de visión que identifica el tipo
-        de pieza en movimiento, tomando decisiones de clasificación y enviando el estado del
-        proceso a una plataforma conectada para supervisión remota.
+        Posteriormente, se depositará un objeto en el extremo de la cinta transportadora. A partir de
+        ahí se podrán utilizar dos comandos de voz: "MARCHA" y "PARO".
       </p>
 
-      <div class="aviso-construccion">
-        <img src="img/PAGINA_EN_CONSTRUCCION.webp" alt="Página en construcción — proyecto en curso, ¡vuelva pronto!">
+      <p>
+        Al pronunciar "MARCHA", la cinta transportadora se pondrá en marcha y parará automáticamente
+        cuando la CAM_2 detecte el objeto (durante ese trayecto se podrán utilizar las órdenes "PARO" y
+        "MARCHA"). Aquí se reconocerá el objeto utilizando el modelo COCO del framework TensorFlow Lite.
+      </p>
+
+      <p>El nombre del objeto aparecerá escrito en el dashboard y será anunciado por el altavoz.</p>
+
+      <p>
+        En ese momento, el usuario pronunciará el comando "MARCHA" y el objeto será extraído de la cinta
+        por gravedad al final de la misma. La cinta se parará automáticamente y el proceso se reiniciará
+        desde el inicio.
+      </p>
+
+      <h4 id="que-es-node-red">¿QUÉ ES NODE-RED?</h4>
+
+      <p>
+        Es una herramienta de programación visual que permite crear fácilmente flujos que abarcan desde
+        la adquisición de datos, el análisis y la visualización, hasta la automatización de procesos y la
+        creación de aplicaciones web.
+      </p>
+
+      <p>
+        Su uso es muy común en la comunidad del Internet de las cosas (IoT), ya que permite integrar
+        diferentes dispositivos y servicios en un solo flujo de trabajo.
+      </p>
+
+      <h3 id="proteus">PROTEUS</h3>
+
+      <p>
+        Se emplea Proteus 8.12 para realizar la PCB. Con él se realiza tanto el esquemático (ISIS) como
+        el diseño PCB (ARES). Antes de realizar el diseño PCB hay que hacer unas configuraciones previas
+        en el programa.
+      </p>
+
+      <h4 id="esquematico">ESQUEMÁTICO</h4>
+
+      <p>
+        Antes de realizar cualquier esquema, se hace un estudio previo del funcionamiento de los
+        componentes que van a ser controlados y de los que se van a emplear en la PCB.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cinta_transportadora.webp" alt="Cinta transportadora con conectores banana de marcha y paro" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Cinta transportadora</p>
       </div>
 
-      <h3 id="hardware">HARDWARE Y ELECTRÓNICA</h3>
+      <p>
+        Para ello se hace funcionar manualmente la cinta transportadora. Esta cuenta con unos conectores
+        banana hembra: si puenteamos MARCHA con GND, la cinta se pone en funcionamiento, y si puenteamos
+        PARO con GND, la cinta se detiene. Ambas acciones tienen enclavamiento, por lo que no es necesario
+        puentear continuamente MARCHA o PARO con GND.
+      </p>
 
-      <h3 id="vision-artificial">VISIÓN ARTIFICIAL</h3>
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Tiras_LED.webp" alt="Tiras LED de 24 V iluminando la cinta transportadora" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Tiras LED de 24 V</p>
+      </div>
 
-      <h3 id="automatizacion">AUTOMATIZACIÓN Y CONTROL</h3>
+      <p>También contamos con tiras LED que funcionan a 24 V iluminando el entorno controlado.</p>
 
-      <h3 id="iot">COMUNICACIÓN IoT</h3>
+      <div class="bloque-introduccion">
+        <div class="texto-intro">
+          <p>
+            Además, el cliente pide que se empleen relés borna para el funcionamiento de la cinta
+            transportadora.
+          </p>
+          <p>
+            En este caso, el relé funciona a 12 V, por lo que no es posible activarlo directamente desde
+            los GPIO de la Raspberry Pi. Se opta por activarlo mediante un MOSFET 20NF20, pero la tensión
+            de los GPIO no es suficiente para saturar el componente.
+          </p>
+        </div>
+
+        <div class="imagen-lateral-intro">
+          <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Rele_borna.webp" alt="Relé borna de 12 V para carril DIN" loading="lazy">
+          <p class="pie-foto">Relé borna</p>
+        </div>
+      </div>
+
+      <p>
+        Al final se decide emplear un adaptador de tensiones transistor BJT - MOSFET para el control de
+        los relés. El transistor empleado es el BC547 (NPN). El objetivo de esta configuración es consumir
+        una intensidad mínima por los GPIO, por lo que se emplean las resistencias más altas posibles.
+        Además, al utilizar el MOSFET, existe la posibilidad de utilizar otros tipos de relés de 12 V sin
+        que la intensidad de los GPIO se vea afectada.
+      </p>
+
+      <p>
+        Se realiza una configuración en emisor común, con una resistencia de 1 MΩ en la base y de
+        100 kΩ en el colector.
+      </p>
+
+      <p>
+        Una vez calculado, se decide emplear dos relés borna: uno para encender las tiras LED y otro para
+        controlar la cinta transportadora mediante los contactos NA y NC. Debido a las tensiones
+        demandadas, 12 V y 24 V, se utiliza una fuente de alimentación ATX.
+      </p>
+
+      <!-- PENDIENTE: copiar el SVG en img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Esquematico.svg -->
+      <div class="imagen-zoom-contenedor">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Esquematico.svg" alt="Esquemático de la PCB de control de la cinta transportadora" class="img-zoom">
+        <div class="lupa-cuadrada"></div>
+      </div>
+
+      <h4 id="diseno-pcb">DISEÑO PCB</h4>
+
+      <p>
+        Una vez realizadas las configuraciones requeridas en Proteus, se procede a ubicar los componentes.
+        Analizando los componentes y dispositivos que va a llevar este útil, se decide colocar la
+        alimentación de la PCB y las conexiones de los relés en la parte inferior, y en la superior las
+        conexiones de los GPIO y la alimentación de las tiras LED.
+      </p>
+
+      <!-- PENDIENTE: copiar el SVG en img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Diseno_PCB.svg -->
+      <div class="imagen-zoom-contenedor">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Diseno_PCB.svg" alt="Diseño PCB de control de la cinta transportadora" class="img-zoom">
+        <div class="lupa-cuadrada"></div>
+      </div>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        Para evitar colocar remaches en el cambio de cara, se emplean las propias patillas de los
+        componentes (R100K y BC547), por lo que será lo primero que hay que soldar, tanto por la Top como
+        por la Bottom.
+      </div>
+
+      <p>
+        Una vez realizado todo el trazado de pistas, se genera el archivo Gerber para emplearlo
+        posteriormente en la CNC.
+      </p>
+
+      <h4 id="modelo-3d">MODELO 3D</h4>
+
+      <p>
+        El modelo 3D ayuda a ver el acabado final de la PCB. Además, puedes interactuar con él y observar
+        cada detalle de la placa.
+      </p>
+
+      <!-- PENDIENTE: copiar el modelo en img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Modelo_3D.glb -->
+      <div class="contenedor-3d">
+        <div class="visor-3d-wrapper">
+          <model-viewer
+              src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Modelo_3D.glb"
+              alt="Modelo 3D interactivo de la PCB"
+              data-cubo-tipo="pcb"
+              data-cubo-offset-theta="0"
+              data-cubo-inclinacion="75"
+              auto-rotate
+              camera-controls
+              shadow-intensity="1"
+              environment-image="neutral"
+              exposure="1"
+              touch-action="pan-y">
+          </model-viewer>
+
+          <div class="cubo-vistas" aria-label="Selección de vista">
+            <div class="cubo-vistas-escena">
+              <div class="cubo-vistas-cubo">
+                <button type="button" class="cubo-cara cubo-frontal"   data-vista="frontal">Frontal</button>
+                <button type="button" class="cubo-cara cubo-posterior" data-vista="posterior">Posterior</button>
+                <button type="button" class="cubo-cara cubo-derecha"   data-vista="derecha">Derecha</button>
+                <button type="button" class="cubo-cara cubo-izquierda" data-vista="izquierda">Izquierda</button>
+                <button type="button" class="cubo-cara cubo-superior"  data-vista="superior">Superior</button>
+                <button type="button" class="cubo-cara cubo-inferior"  data-vista="inferior">Inferior</button>
+              </div>
+            </div>
+            <button type="button" class="cubo-inicio" data-vista="isometrica" title="Vista isométrica">⌂</button>
+          </div>
+        </div>
+        <p class="instrucciones-3d">Usa el ratón para rotar, la rueda para zoom o el cubo para cambiar de vista</p>
+      </div>
+
+      <p>
+        Aquí os dejo uno de los modelos 3D empleados en la placa para que podáis descargarlo e incluirlo en
+        vuestros proyectos.
+      </p>
+
+      <div class="galeria-componentes-3d">
+        <figure class="galeria-componente-3d">
+          <a href="https://grabcad.com/library/conector-atx-24-pines-1" target="_blank" rel="noopener">
+            <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Conector_ATX_24_pines.webp" alt="Modelo 3D del conector ATX de 24 pines" loading="lazy">
+          </a>
+          <figcaption class="pie-foto">Conector ATX 24 pines</figcaption>
+        </figure>
+      </div>
+
+      <h3 id="proceso-cnc">PROCESO CNC</h3>
+
+      <p>
+        Después de acabar el diseño de la PCB, se empieza con el mecanizado en la CNC. Dependiendo de la
+        CNC empleada, el proceso será diferente.
+      </p>
+
+      <h4 id="herramientas">HERRAMIENTAS</h4>
+
+      <p>
+        Una vez importada la PCB en el programa y realizadas las configuraciones pertinentes, se añaden las
+        fresas y brocas que indica el programa. Para esta placa serán necesarias las siguientes
+        herramientas:
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Herramientas.webp" alt="Fresas y brocas necesarias para mecanizar la PCB" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Herramientas necesarias</p>
+      </div>
+
+      <h4 id="cara-bottom">CARA BOTTOM</h4>
+
+      <p>Aquí podemos ver el fresado realizado en la cara Bottom.</p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cara_bottom_fresada.webp" alt="Cara Bottom de la PCB fresada en la CNC" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Cara Bottom fresada</p>
+      </div>
+
+      <h4 id="cara-top">CARA TOP</h4>
+
+      <p>Aquí podemos ver el fresado realizado en la cara Top.</p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cara_top_fresada.webp" alt="Cara Top de la PCB fresada en la CNC" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Cara Top fresada</p>
+      </div>
+
+      <h3 id="montaje-pcb">MONTAJE DE PCB</h3>
+
+      <p>
+        Una vez fresada la PCB, antes de soldar los componentes, se aplica una capa protectora por ambas
+        caras y se deja secar al menos 20 minutos (depende de la cantidad de producto aplicado).
+      </p>
+
+      <div class="nota-importante">
+        <strong>Recuerda</strong>
+        Para evitar colocar remaches en el cambio de cara, se emplean las propias patillas de los
+        componentes (R100K y BC547), por lo que será lo primero que hay que soldar, tanto por la Top como
+        por la Bottom.
+      </div>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cara_top_soldada.webp" alt="Cara Top de la PCB con los componentes soldados" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Cara Top soldada</p>
+      </div>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cara_bottom_soldada.webp" alt="Cara Bottom de la PCB con los componentes soldados" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Cara Bottom soldada</p>
+      </div>
+
+      <h4 id="soporte-pcb">SOPORTE PCB</h4>
+
+      <p>Se diseña una carcasa para proteger la placa y evitar posibles cortocircuitos en la cara Bottom.</p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Soporte_PCB.webp" alt="Carcasa de la PCB con clips para carril DIN" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Soporte PCB para carril DIN</p>
+      </div>
+
+      <p>
+        Este soporte consta de 3 partes: la carcasa de la PCB y los clips para sujetarla al carril DIN.
+        Solo hay un clip para el carril DIN, ya que el otro es su simétrico. Tanto la PCB como las piezas
+        diseñadas van unidas entre sí mediante cuatro tirafondos.
+      </p>
+
+      <h3 id="programacion">PROGRAMACIÓN</h3>
+
+      <p>
+        El lenguaje de programación empleado es Python. El mayor desafío a la hora de realizar el programa
+        ha sido ejecutar dos procesos a la vez desde un mismo código. En este caso, era necesario detener
+        la cinta automáticamente cuando el objeto fuera detectado, a la vez que se ejecutaba el
+        reconocimiento de voz para responder a los comandos "MARCHA" y "PARO".
+      </p>
+
+      <p>
+        Inicialmente se utilizó la librería
+        <a href="https://docs.python.org/es/3/library/threading.html" target="_blank" rel="noopener">threading</a>
+        (multihilo), consiguiendo que ambos procesos funcionasen simultáneamente, pero surgió un problema: al
+        ejecutar por segunda vez los procesos, la detección de movimiento se bloqueaba.
+      </p>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        Empleando la librería
+        <a href="https://docs.python.org/es/3/library/multiprocessing.html" target="_blank" rel="noopener">multiprocessing</a>
+        se evita el bloqueo global del intérprete, ya que el paralelismo se realiza mediante subprocesos en
+        lugar de hilos.
+      </div>
+
+      <p>
+        Con multiprocessing se logró ejecutar ambos procesos de forma repetida y simultánea. Una vez
+        conseguido, surgió un nuevo problema que con threading no ocurría: había una variable en ambos
+        procesos con la que, al acabar uno, se finalizaba el otro, pero esta no se actualizaba.
+      </p>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        Para comunicar ambos procesos mediante una variable en multiprocessing, es necesario que sea una
+        VARIABLE COMPARTIDA, ya que no funciona con variables locales ni globales.
+      </div>
+
+      <p>El programa creado para el funcionamiento de la cinta transportadora es el siguiente:</p>
+
+      <!-- PENDIENTE: copiar el código en Programaciones/Automatizacion cinta transportadora/main.py -->
+      <div class="contenedor-codigo" data-ruta="Programaciones/Automatizacion cinta transportadora/main.py"></div>
+
+      <h3 id="node-red">NODE-RED</h3>
+
+      <p>Node-RED se emplea únicamente para la identificación de objetos y la interfaz de usuario.</p>
+
+      <p>El programa creado se divide en 5 bloques:</p>
+
+      <div class="lista-subparrafos">
+        <p><strong>» Usuarios autorizados dashboard:</strong> recibe el nombre del usuario reconocido y muestra su imagen junto al nombre en el dashboard.</p>
+        <p><strong>» Reconocimiento de objetos:</strong> recibe la orden de fotografiar el objeto, lo identifica empleando coco-ssd y envía su nombre por MQTT para ser traducido al castellano.</p>
+        <p><strong>» Objetos dashboard:</strong> con el nombre del objeto generado por coco-ssd construye la ruta de su imagen para visualizarla en el dashboard junto al nombre traducido al castellano.</p>
+        <p><strong>» Diseño dashboard:</strong> configuraciones de visualización y disposición de los grupos en el dashboard.</p>
+        <p><strong>» Ocultar/mostrar icono:</strong> muestra u oculta el símbolo de reconocimiento de voz.</p>
+      </div>
+
+      <div class="nota-importante">
+        <strong>Nota importante</strong>
+        Emplear siempre la pantalla donde se vaya a visualizar el dashboard, ya que Node-RED no se adapta a
+        la resolución de pantalla, lo que provoca el desajuste de toda la disposición del dashboard.
+      </div>
+
+      <p>El flujo creado para la interfaz de usuario de la cinta transportadora es el siguiente:</p>
+
+      <!-- PENDIENTE: copiar el flujo exportado de Node-RED en Programaciones/Automatizacion cinta transportadora/flows.json -->
+      <div class="contenedor-codigo" data-ruta="Programaciones/Automatizacion cinta transportadora/flows.json"></div>
+
+      <p>Aquí se muestran las imágenes del diseño creado en el dashboard.</p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Dashboard.webp" alt="Dashboard de Node-RED con usuario y objeto reconocidos" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Dashboard</p>
+      </div>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Usuario_no_reconocido.webp" alt="Dashboard de Node-RED con usuario no reconocido" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Usuario no reconocido</p>
+      </div>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Objeto_no_reconocido.webp" alt="Dashboard de Node-RED con objeto no reconocido" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Objeto no reconocido</p>
+      </div>
+
+      <h3 id="montaje">MONTAJE</h3>
+
+      <p>
+        Se colocan los componentes en el carril DIN y se conectan entre sí. Solo es necesario emplear
+        3 GPIO de la Raspberry Pi. Se diseña un soporte para colocar esta en el carril DIN.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Conexiones_carril_DIN.webp" alt="Raspberry Pi, PCB y relés conectados en carril DIN" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Conexiones en el carril DIN</p>
+      </div>
+
+      <p>
+        También se diseña un soporte para colocar el smartphone, empleado para el reconocimiento facial, en
+        la estructura de la cinta transportadora.
+      </p>
+
+      <div class="contenedor-imagenes-verticales">
+        <div class="contenedor-imagen-vertical">
+          <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Sin_soporte_movil.webp" alt="Estructura de la cinta sin el soporte del smartphone" class="img-vertical" loading="lazy">
+          <p class="pie-foto">Sin soporte</p>
+        </div>
+        <div class="contenedor-imagen-vertical">
+          <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Soporte_movil_montado.webp" alt="Soporte del smartphone montado en la cinta" class="img-vertical" loading="lazy">
+          <p class="pie-foto">Con soporte</p>
+        </div>
+      </div>
+
+      <p>Por último, se conecta el resto de periféricos: pantalla, teclado, ratón y altavoz.</p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cinta_automatizada.webp" alt="Cinta transportadora automatizada completamente montada" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Cinta transportadora automatizada</p>
+      </div>
+
+      <h3 id="funcionamiento">FUNCIONAMIENTO</h3>
+
+      <p>
+        Se pone en funcionamiento el útil. En este primer vídeo se prueba el reconocimiento facial con un
+        usuario que tiene acceso y otro que no. El objeto será identificado por el sistema.
+      </p>
+
+      <!-- PENDIENTE: sustituir ID_DEL_VIDEO por la URL de YouTube del primer vídeo -->
+      <div class="video-youtube" data-youtube-url="https://www.youtube.com/watch?v=ID_DEL_VIDEO">
+        <p class="pie-foto">Reconocimiento facial y de objetos</p>
+      </div>
+
+      <p>
+        En este segundo vídeo se prueba el multiproceso: reconocimiento de voz y detección de movimiento
+        simultáneamente. El objeto no será identificado por el sistema.
+      </p>
+
+      <!-- PENDIENTE: sustituir ID_DEL_VIDEO por la URL de YouTube del segundo vídeo -->
+      <div class="video-youtube" data-youtube-url="https://www.youtube.com/watch?v=ID_DEL_VIDEO">
+        <p class="pie-foto">Multiproceso: control por voz y detección de movimiento</p>
+      </div>
+
+      <h3 id="descarga_de_archivos">DESCARGA DE ARCHIVOS</h3>
+
+      <p>
+        A continuación, puedes descargar todos los archivos del proyecto: diseño PCB, programación en
+        Python, flujo de Node-RED con las imágenes de los objetos que coco-ssd es capaz de reconocer y los
+        modelos 3D de los soportes.
+      </p>
+
+      <div class="descargas-archivos">
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/1berjQF7cSIk4tRKEUjOyNcUTDjsxgBkR/view?usp=share_link">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/Proteus_logo.webp" alt="Logo de Proteus">
+          </span>
+          <span class="descarga-contenido">
+            <strong>Diseño PCB</strong>
+            <small>Proyecto de Proteus de la PCB</small>
+          </span>
+        </a>
+
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/1m8MxzQXpQHn-1OjJq4PYaDCPVwwL-8Jm/view?usp=share_link">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/Python_logo.svg" alt="Logo de Python">
+          </span>
+          <span class="descarga-contenido">
+            <strong>Programación</strong>
+            <small>Programa en Python de la cinta transportadora</small>
+          </span>
+        </a>
+
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/1arAICsw3D2qQCVhVWmbRt-o6GzZqL6fi/view?usp=share_link">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/NodeRED_logo.webp" alt="Logo de Node-RED">
+          </span>
+          <span class="descarga-contenido">
+            <strong>Node-RED</strong>
+            <small>Flujo de la interfaz de usuario</small>
+          </span>
+        </a>
+
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/1X7246_po45kkam-hXPTYT0-pIcHJWUCq/view?usp=share_link">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/NodeRED_logo.webp" alt="Logo de Node-RED">
+          </span>
+          <span class="descarga-contenido">
+            <strong>Objetos reconocidos</strong>
+            <small>Imágenes de los objetos que reconoce coco-ssd</small>
+          </span>
+        </a>
+
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/1QqmBGBP01qtxVx10t6hg9Ka4ExVHkqX6/view?usp=share_link">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/Inventor_logo.svg" alt="Logo de Autodesk Inventor">
+          </span>
+          <span class="descarga-contenido">
+            <strong>Soporte PCB</strong>
+            <small>Carcasa y clips para carril DIN</small>
+          </span>
+        </a>
+
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/1MCns9RipNW4moO-lt-nSuy5TLilfJTQm/view?usp=sharing">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/Inventor_logo.svg" alt="Logo de Autodesk Inventor">
+          </span>
+          <span class="descarga-contenido">
+            <strong>Soporte móvil</strong>
+            <small>Soporte del smartphone para la cinta</small>
+          </span>
+        </a>
+
+        <a class="tarjeta-descarga" data-descarga-drive href="https://drive.google.com/file/d/1VsxgAjUjT-K-lx--GCfY8NGRPY93cQpi/view?usp=sharing">
+          <span class="descarga-icono">
+            <img src="img/proyectos/IMG/Inventor_logo.svg" alt="Logo de Autodesk Inventor">
+          </span>
+          <span class="descarga-contenido">
+            <strong>Soporte RPI</strong>
+            <small>Soporte de la Raspberry Pi para carril DIN</small>
+          </span>
+        </a>
+      </div>
 
     </main>
   </div>
 
   <div id="footer-container"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="js/visor-codigo.js"></script>
+
   <script src="js/header.js"></script>
   <script src="js/resaltar-busqueda.js"></script>
   <script src="js/footer.js"></script>
   <script src="js/indice_lateral.js"></script>
+  <script src="js/youtube-embed.js"></script>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <script src="js/cubo-vistas.js"></script>
+  <script src="js/descargas-drive.js"></script>
 
 </body>
 </html>

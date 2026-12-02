@@ -38,6 +38,7 @@ function inferirLenguajeDesdeRuta(ruta) {
     const extension = ruta.split('.').pop().toLowerCase();
 
     if (extension === 'py') return 'python';
+    if (extension === 'json') return 'json';
     if (['cpp', 'cc', 'cxx', 'h', 'hpp', 'hxx', 'c'].includes(extension)) return 'cpp';
 
     return 'cpp';
@@ -64,6 +65,10 @@ async function asegurarPrismLenguaje(lenguaje) {
 
     if (lenguaje === 'python' && !Prism.languages.python) {
         await cargarScriptPrism(`${PRISM_COMPONENTES}/prism-python.min.js`);
+    }
+
+    if (lenguaje === 'json' && !Prism.languages.json) {
+        await cargarScriptPrism(`${PRISM_COMPONENTES}/prism-json.min.js`);
     }
 
     if (lenguaje === 'cpp') {

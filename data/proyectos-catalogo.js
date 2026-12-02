@@ -26,9 +26,9 @@ const PROYECTOS_CATALOGO = [
   {
     href: "AUTOMATIZACION_DE_CINTA_TRANSPORTADORA.html",
     titulo: "Automatización cinta transportadora",
-    descripcion: "Control automático de cinta transportadora industrial con clasificación de piezas por visión artificial y comunicación IoT en tiempo real.",
-    imagen: "img/proyectos/DESHUMIDIFICADOR DIY/PCB_top_montada.webp",
-    etiquetas: ["IoT", "Arduino", "Visión artificial"]
+    descripcion: "Cinta transportadora controlada por voz con reconocimiento facial y de objetos mediante inteligencia artificial, Raspberry Pi, Python y Node-RED.",
+    imagen: "img/proyectos/AUTOMATIZACION_DE_CINTA_TRANSPORTADORA/Cinta_automatizada.webp",
+    etiquetas: ["IA", "Raspberry Pi", "Node-RED"]
   },
   {
     href: "DESHUMIDIFICADOR_DIY.html",

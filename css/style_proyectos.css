@@ -740,7 +740,7 @@ body.visor-esquema-abierto { /* Body cuando el visor móvil está abierto */
   10. Visor 3D y cubo de vistas
    -------------------------------------------------------------------------- */
 /* Visor 3D */
-.contenedor-3d { /* Contenedor del visor model-viewer */
+.contenedor-3d { /* Contenedor del visor 3D */
   width: 90%; /* Ancho fluido */
   max-width: 900px; /* Límite de ancho en escritorio */
   margin: 1.5rem auto; /* Separación vertical y centrado */
@@ -751,13 +751,28 @@ body.visor-esquema-abierto { /* Body cuando el visor móvil está abierto */
   position: relative; /* Referencia para el cubo absoluto */
 }
 
-model-viewer { /* Componente web del modelo 3D */
+.visor-3d { /* Visor 3D (Three.js, rotación libre) */
+  position: relative; /* Referencia para el canvas */
   width: 100%; /* Ocupa todo el ancho del contenedor */
   height: 500px; /* Altura fija del canvas 3D en escritorio */
   background-color: #1a1a1a; /* Color de fondo */
   border-radius: 12px; /* Esquinas redondeadas */
   border: 2px solid #008080; /* Borde */
+  overflow: hidden; /* Recorta el canvas a las esquinas redondeadas */
   outline: none; /* Sin contorno al enfocar */
+  cursor: grab; /* Indica que se puede arrastrar */
+  touch-action: pan-y; /* En móvil, deslizar en vertical sigue desplazando la página */
+}
+
+.visor-3d.visor-3d-arrastrando { /* Mientras se arrastra el modelo */
+  cursor: grabbing; /* Mano cerrada */
+}
+
+.visor-3d-canvas { /* Canvas WebGL del visor */
+  display: block; /* Sin hueco inferior de elemento inline */
+  width: 100%; /* Ocupa todo el visor */
+  height: 100%; /* Ocupa todo el visor */
+  touch-action: pan-y; /* Igual que el contenedor */
 }
 
 /* Cubo de vistas (estilo Inventor) */
@@ -768,7 +783,7 @@ model-viewer { /* Componente web del modelo 3D */
   position: absolute; /* Flota sobre el visor 3D */
   top: 26px; /* Separación desde arriba */
   right: 26px; /* Separación desde la derecha */
-  z-index: 10; /* Por encima del model-viewer */
+  z-index: 10; /* Por encima del visor 3D */
   display: flex; /* Columna: cubo + botón inicio */
   flex-direction: column; /* Apila cubo y botón verticalmente */
   align-items: center; /* Centrado horizontal del conjunto */
@@ -788,10 +803,12 @@ model-viewer { /* Componente web del modelo 3D */
   height: 100%; /* Ocupa toda la escena */
   position: relative; /* Referencia para caras absolutas */
   transform-style: preserve-3d; /* Mantiene el espacio 3D de las caras */
+  pointer-events: none; /* Solo las caras reciben clics (la caja girada no tapa el botón ⌂) */
 }
 
 .cubo-cara { /* Cada cara clickeable del cubo de vistas */
   position: absolute; /* Posicionada en el espacio 3D */
+  pointer-events: auto; /* Las caras sí reciben clics */
   width: var(--cubo-tamano); /* Ancho de la cara */
   height: var(--cubo-tamano); /* Alto de la cara */
   margin: 0; /* Sin margen exterior */
@@ -821,13 +838,15 @@ model-viewer { /* Componente web del modelo 3D */
 
 .cubo-frontal   { transform: rotateY(0deg)   translateZ(var(--cubo-profundidad)); } /* Cara frontal del cubo */
 .cubo-posterior { transform: rotateY(180deg) translateZ(var(--cubo-profundidad)); } /* Cara posterior del cubo */
-.cubo-derecha   { transform: rotateY(-90deg) translateZ(var(--cubo-profundidad)); } /* Cara derecha del cubo */
-.cubo-izquierda { transform: rotateY(90deg)  translateZ(var(--cubo-profundidad)); } /* Cara izquierda del cubo */
+.cubo-derecha   { transform: rotateY(90deg)  translateZ(var(--cubo-profundidad)); } /* Cara derecha del cubo (lado derecho al mirar de frente) */
+.cubo-izquierda { transform: rotateY(-90deg) translateZ(var(--cubo-profundidad)); } /* Cara izquierda del cubo */
 .cubo-superior  { transform: rotateX(90deg)  translateZ(var(--cubo-profundidad)); } /* Cara superior del cubo */
 .cubo-inferior  { transform: rotateX(-90deg) translateZ(var(--cubo-profundidad)); } /* Cara inferior del cubo */
 
 .cubo-inicio { /* Botón para restaurar vista inicial del modelo */
   pointer-events: auto; /* Recibe clics aunque el padre no */
+  position: relative; /* Necesario para z-index */
+  z-index: 1; /* Siempre por encima del cubo aunque este se incline en perspectiva */
   width: 22px; /* Ancho del botón */
   height: 22px; /* Alto del botón */
   border: 1px solid #008080; /* Borde */
@@ -859,7 +878,7 @@ model-viewer { /* Componente web del modelo 3D */
 
 /* Visor 3D — MÓVIL (≤ 768 px) */
 @media (max-width: 768px) { /* Ajustes del visor 3D en pantallas pequeñas */
-  model-viewer { /* Visor 3D en móvil */
+  .visor-3d { /* Visor 3D en móvil */
     height: 350px; /* Altura reducida del canvas */
   }
 

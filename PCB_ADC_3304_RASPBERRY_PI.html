@@ -178,19 +178,15 @@
 
       <div class="contenedor-3d">
         <div class="visor-3d-wrapper">
-          <model-viewer 
-              src="img/proyectos/PCB_ADC_3304_RASPBERRY_PI/Modelo_3D.glb" 
-              alt="Modelo 3D interactivo"
-              data-cubo-tipo="pcb"
-              data-cubo-offset-theta="0"
-              data-cubo-inclinacion="75"
-              auto-rotate 
-              camera-controls 
-              shadow-intensity="1" 
-              environment-image="neutral" 
-              exposure="1"
-              touch-action="pan-y">
-          </model-viewer>
+          <div class="visor-3d"
+               data-src="img/proyectos/PCB_ADC_3304_RASPBERRY_PI/Modelo_3D.glb"
+               data-cubo-tipo="pcb"
+               data-cubo-offset-theta="0"
+               data-cubo-inclinacion="75"
+               data-auto-giro
+               role="img"
+               aria-label="Modelo 3D interactivo">
+          </div>
 
           <div class="cubo-vistas" aria-label="Selección de vista">
             <div class="cubo-vistas-escena">
@@ -542,10 +538,16 @@
   <script src="js/indice_lateral.js"></script>
   <script src="js/galerias-imagenes.js"></script>
   <script src="js/youtube-embed.js"></script>
-  <script src="js/lupa.js"></script>
 
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
-  <script src="js/cubo-vistas.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/visor-3d.js"></script>
   <script src="js/descargas-drive.js"></script>
 
 </body>

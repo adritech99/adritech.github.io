@@ -361,9 +361,13 @@ body.indice-colapsado .indice-toggle { /* Botón anclado al borde cuando el índ
   align-items: flex-start; /* Alinea arriba texto e imagen */
   gap: 40px; /* Espacio entre columna de texto e imagen */
   max-width: 800px; /* Ancho máximo del bloque */
-  margin: 2rem auto; /* Centrado vertical con margen */
+  margin: 2rem auto 0.5rem; /* Centrado; poco margen inferior para no dejar hueco */
   padding: 0; /* Sin relleno interno */
   text-align: justify; /* Texto justificado en el bloque */
+}
+
+.imagen-lateral-intro .pie-foto { /* Leyenda de la imagen lateral */
+  margin-bottom: 0; /* Evita sumar hueco bajo el bloque */
 }
 
 /* Bloque intro — MÓVIL (≤ 850 px) */

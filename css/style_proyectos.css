@@ -514,6 +514,20 @@ body.indice-colapsado .indice-toggle { /* Botón anclado al borde cuando el índ
   color: #A6E22E !important; /* Color de resaltado */
 }
 
+.contenedor-codigo .token.keyword.vsc-def { font-style: italic !important; } /* def, class, lambda en cursiva */
+.contenedor-codigo .token.vsc-logico { color: #ac7fff !important; } /* and, or, not, is (Python) */
+.contenedor-codigo .token.vsc-param { /* Parámetros de funciones y argumentos con nombre (Python) */
+  color: #fd971f !important; /* Naranja */
+  font-style: italic !important; /* Cursiva */
+}
+
+.contenedor-codigo .token.vsc-pistacho.vsc-subrayado { /* Módulos y clases de Python subrayados */
+  text-decoration: underline; /* Subrayado */
+  text-decoration-color: #A6E22E; /* Mismo color que el texto */
+  text-decoration-thickness: 1px; /* Línea fina */
+  text-underline-offset: 3px; /* Separación del texto */
+}
+
 .contenedor-codigo .token.keyword { /* Palabras clave del lenguaje */
   color: #66d8ef !important; /* Color de resaltado */
 }

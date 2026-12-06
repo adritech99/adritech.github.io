@@ -1489,3 +1489,28 @@ body.visor-esquema-abierto { /* Body cuando el visor móvil está abierto */
     font-size: 0.76rem; /* Tamaño de letra */
   }
 }
+
+/* Enlaces dentro del texto de los proyectos (color corporativo) */
+main p a,
+main li a,
+main figcaption a,
+.nota-importante a {
+  color: #008080; /* Verde corporativo */
+  text-decoration: underline; /* Se distingue como enlace */
+  text-underline-offset: 2px; /* Subrayado algo separado del texto */
+  transition: color 0.2s ease; /* Transición suave al pasar el ratón */
+}
+
+main p a:visited,
+main li a:visited,
+main figcaption a:visited,
+.nota-importante a:visited {
+  color: #008080; /* Mismo color aunque ya se haya visitado */
+}
+
+main p a:hover,
+main li a:hover,
+main figcaption a:hover,
+.nota-importante a:hover {
+  color: #FFBF00; /* Ámbar corporativo al pasar el ratón */
+}

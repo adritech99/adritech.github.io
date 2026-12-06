@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Carpeta">
+  <defs>
+    <linearGradient id="carpetaFondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E0A800"/>
+      <stop offset="1" stop-color="#C98F00"/>
+    </linearGradient>
+    <linearGradient id="carpetaFrente" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD54A"/>
+      <stop offset="1" stop-color="#FFBF00"/>
+    </linearGradient>
+  </defs>
+  <!-- Parte trasera con pestaña -->
+  <path d="M6 14a4 4 0 0 1 4-4h14.3a4 4 0 0 1 3.1 1.5L31 16h23a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="url(#carpetaFondo)"/>
+  <!-- Hoja asomando -->
+  <rect x="11" y="19" width="42" height="20" rx="2" fill="#F5F5F0"/>
+  <!-- Parte delantera -->
+  <path d="M6 26a4 4 0 0 1 4-4h44a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="url(#carpetaFrente)"/>
+  <path d="M6 26a4 4 0 0 1 4-4h44a4 4 0 0 1 4 4v2H6z" fill="#FFFFFF" opacity="0.18"/>
+</svg>

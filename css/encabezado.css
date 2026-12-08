@@ -189,7 +189,7 @@ h1 { /* Título principal del encabezado */
 .menu-navegacion a.active:focus { /* Página actual con foco */
   background-color: #FFBF00; /* Color de resaltado */
   color: #272822; /* Color del texto */
-  transform: translateY(-2px); /* Mismo efecto de elevación */
+  transform: none; /* Sin elevación: la selección queda centrada arriba y abajo */
   box-shadow: none; /* Sin sombra */
   outline: none; /* Sin contorno de foco */
 } /* Fin bloque ítem activo menú */
@@ -197,6 +197,8 @@ h1 { /* Título principal del encabezado */
 /* Ítem con submenú (Proyectos) */
 .menu-item { /* Contenedor de enlace con submenú */
   position: relative; /* Contexto para posicionar el submenú */
+  display: flex; /* El enlace ocupa toda la altura: queda centrado como el resto */
+  align-items: center; /* Centrado vertical del enlace */
 } /* Fin bloque menu-item */
 
 .submenu { /* Lista desplegable secundaria */

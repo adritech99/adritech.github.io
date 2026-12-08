@@ -3,6 +3,9 @@
   "paginas": [
     { "url": "index.html", "titulo": "Inicio", "ruta": ["Inicio"] },
     { "url": "proyectos.html", "titulo": "Proyectos", "ruta": ["Proyectos"] },
+    { "url": "programas.html", "titulo": "Programas", "ruta": ["Programas"] },
+    { "url": "ADRITECH_UNINSTALLER.html", "titulo": "AdriTech Uninstaller", "ruta": ["Programas", "AdriTech Uninstaller"] },
+    { "url": "ADRITECH_PULSO.html", "titulo": "AdriTech Pulso", "ruta": ["Programas", "AdriTech Pulso"] },
     { "url": "PCB_ADC_3304_RASPBERRY_PI.html", "titulo": "PCB ADC 3304 - Raspberry Pi", "ruta": ["Proyectos", "PCB ADC 3304 - Raspberry Pi"] },
     { "url": "DESHUMIDIFICADOR_DIY.html", "titulo": "Deshumidificador DIY", "ruta": ["Proyectos", "Deshumidificador DIY"] },
     { "url": "esp32.html", "titulo": "ESP32", "ruta": ["ESP32"] },

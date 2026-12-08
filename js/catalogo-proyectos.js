@@ -10,11 +10,17 @@
  */
 function renderizarCatalogo() {
   const contenedor = document.getElementById("catalogo-proyectos");
-  if (!contenedor || typeof PROYECTOS_CATALOGO === "undefined") return;
+  if (!contenedor) return;
+
+  // data-catalogo="programas" → PROGRAMAS_CATALOGO; por defecto PROYECTOS_CATALOGO
+  const datos = contenedor.dataset.catalogo === "programas"
+    ? (typeof PROGRAMAS_CATALOGO !== "undefined" ? PROGRAMAS_CATALOGO : null)
+    : (typeof PROYECTOS_CATALOGO !== "undefined" ? PROYECTOS_CATALOGO : null);
+  if (!datos) return;
 
   contenedor.innerHTML = "";
 
-  PROYECTOS_CATALOGO.forEach((proyecto) => {
+  datos.forEach((proyecto) => {
     const tarjeta = document.createElement("a");
     tarjeta.href = proyecto.href;
     tarjeta.className = "tarjeta-proyecto";

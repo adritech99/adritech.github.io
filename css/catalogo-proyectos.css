@@ -254,3 +254,24 @@
     font-size: 1.05rem; /* Tamaño de letra */
   }
 }
+
+/* ── Catálogo de PROGRAMAS: logo completo en imagen cuadrada ── */
+#catalogo-proyectos[data-catalogo="programas"] .tarjeta-proyecto-imagen { /* Zona de imagen cuadrada */
+  height: auto; /* La altura la marca la proporción */
+  aspect-ratio: 1 / 1; /* Cuadrada: la tarjeta queda más alta */
+}
+
+#catalogo-proyectos[data-catalogo="programas"] .tarjeta-proyecto-imagen img { /* Logo del programa */
+  object-fit: contain; /* Se ve el logo completo, sin recortes */
+  padding: 8%; /* Margen para que el zoom del hover no lo corte */
+  box-sizing: border-box; /* El margen cuenta dentro del cuadrado */
+  filter: none; /* Logo con sus colores reales */
+}
+
+#catalogo-proyectos[data-catalogo="programas"] .tarjeta-proyecto:hover .tarjeta-proyecto-imagen img { /* Logo en hover */
+  filter: brightness(1.05); /* Ligero brillo, sin oscurecer */
+}
+
+#catalogo-proyectos[data-catalogo="programas"] .tarjeta-proyecto-imagen::after { /* Fundido inferior */
+  height: 18%; /* Más corto para no tapar el texto del logo */
+}

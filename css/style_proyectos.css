@@ -582,7 +582,8 @@ body.indice-colapsado .indice-toggle { /* Botón anclado al borde cuando el índ
   max-width: 800px; /* Máximo alineado con el contenido */
   margin: 2.5rem auto 3rem; /* Márgenes vertical y centrado */
   display: grid; /* Disposición en cuadrícula */
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Columnas adaptativas */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 320px)); /* Columnas adaptativas con ancho máximo */
+  justify-content: center; /* Tarjetas centradas si sobra espacio */
   gap: 1.2rem; /* Espacio entre tarjetas */
 }
 

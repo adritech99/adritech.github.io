@@ -35,9 +35,8 @@
 
   <div id="header-container"></div>
 
-  <!-- PENDIENTE: cambiar por una captura del programa (img/programas/AdriTech_Pulso/...) -->
   <section class="hero">
-    <img src="img/proyectos.jpg" alt="AdriTech Pulso">
+    <img src="img/programas/AdriTech_Pulso/Revision.webp" alt="AdriTech Pulso">
     <div class="hero-text">
       <h2>ADRITECH PULSO</h2>
     </div>
@@ -84,19 +83,78 @@
         </ul>
       </div>
 
-      <h3 id="capturas">CAPTURAS</h3>
+      <h3 id="como-funciona">CÓMO FUNCIONA</h3>
 
-      <p>Así es el programa por dentro.</p>
+      <p>
+        Se eligen las canciones, Pulso las escucha, se revisan los datos y se guardan. Estos son los pasos,
+        con canciones de ejemplo.
+      </p>
 
-      <!--
-        PENDIENTE: añadir capturas en img/programas/AdriTech_Pulso/ y copiar este bloque
-        por cada imagen:
+      <h4 id="paso-elegir">1. ELEGIR LAS CANCIONES</h4>
+
+      <p>
+        Con "Seleccionar canciones" se eligen archivos sueltos y con "Seleccionar carpeta" se cargan todas las
+        canciones de una carpeta y sus subcarpetas. En la lista se puede desmarcar cualquiera con un clic. Los
+        interruptores deciden qué hará el programa: escribir los datos, guardar la carátula, renombrar el
+        archivo y moverlo a la carpeta de salida.
+      </p>
 
       <div class="contenedor-imagen-centrada">
-        <img src="img/programas/AdriTech_Pulso/Captura_1.webp" alt="Ventana principal de AdriTech Pulso" class="img-centrada" loading="lazy">
-        <p class="pie-foto">Ventana principal</p>
+        <img src="img/programas/AdriTech_Pulso/Principal.webp" alt="Ventana principal de AdriTech Pulso con canciones cargadas" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Canciones cargadas y listas para identificar</p>
       </div>
-      -->
+
+      <h4 id="paso-identificar">2. IDENTIFICAR</h4>
+
+      <p>
+        Al pulsar "Identificar", Pulso analiza el sonido de cada canción y lo busca en internet, sin importar
+        cómo se llame el archivo. Si falta algún dato, como el álbum o el año, intenta completarlo, y después
+        descarga la carátula. "Cancelar búsqueda" salta la canción actual y "Cancelar todo" detiene la lista.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/programas/AdriTech_Pulso/Buscando.webp" alt="AdriTech Pulso identificando una canción" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Pulso escuchando y buscando la primera canción</p>
+      </div>
+
+      <h4 id="paso-revisar">3. REVISAR Y CONFIRMAR</h4>
+
+      <p>
+        Cuando la encuentra, muestra la carátula y los datos: título, artista, álbum, año, género, número de
+        pista y sello. Todos se pueden corregir a mano. En amarillo aparece el nombre que tendrá el archivo.
+        "Confirmar" guarda los cambios y pasa a la siguiente; "Omitir" deja la canción como estaba.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/programas/AdriTech_Pulso/Revision.webp" alt="Revisión de los datos de una canción en AdriTech Pulso" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Datos y carátula de la canción antes de guardar</p>
+      </div>
+
+      <h4 id="paso-caratula">4. CAMBIAR LA CARÁTULA</h4>
+
+      <p>
+        Si la carátula no convence, durante la revisión se puede arrastrar otra imagen al recuadro, desde el
+        equipo o desde el navegador, o hacer doble clic para elegir un archivo. Si la imagen no es cuadrada,
+        se abre esta ventana para escoger la parte que se quiere usar.
+      </p>
+
+      <div class="contenedor-imagen-centrada" style="max-width: 560px;">
+        <img src="img/programas/AdriTech_Pulso/Recortar.webp" alt="Ventana para recortar la carátula en AdriTech Pulso" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Recorte de la carátula</p>
+      </div>
+
+      <h4 id="paso-automatico">5. MODO AUTOMÁTICO Y RESULTADO</h4>
+
+      <p>
+        Para carpetas grandes se puede activar "Automático (sin revisar)": Pulso identifica y guarda toda la
+        lista sin preguntar. Al terminar muestra cuántas canciones se han guardado, omitido o quedado sin
+        identificar, y el registro de abajo a la izquierda detalla el nombre y la carpeta de cada una.
+      </p>
+
+      <div class="contenedor-imagen-centrada">
+        <img src="img/programas/AdriTech_Pulso/Terminado.webp" alt="Resumen final de AdriTech Pulso" class="img-centrada" loading="lazy">
+        <p class="pie-foto">Lista terminada en modo automático</p>
+      </div>
 
       <h3 id="requisitos">REQUISITOS</h3>
 
